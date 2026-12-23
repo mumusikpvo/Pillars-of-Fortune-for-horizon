@@ -2,7 +2,7 @@
 
 This folder is the Elyhorizon 26.3-side bridge for the custom **Pillars of Fortune** loot system.
 
-Elyhorizon 26.3 does not apply custom loot tables from ordinary world datapacks yet. It does load loot tables and tags from content mods, so this bridge copies the datapack custom `jkpof` loot tables and item tags into the content-mod layout without changing their JSON logic.
+Elyhorizon 26.3 does not apply custom loot tables from ordinary world datapacks. It does load loot tables and tags from content mods, so this bridge copies the datapack custom `jkpof` loot tables and item tags into the content-mod layout without changing their JSON logic.
 
 ## Generate the content data
 
@@ -24,18 +24,25 @@ For a development launch, add this to Horizon Game arguments, replacing the path
 
 Then launch Elyhorizon and load the Pillars world. Keep the normal datapack installed too: its functions call the same `jkpof:...` loot-table IDs, now supplied by this content mod.
 
-To build a shareable mod, install ``cargo-horizon-mod` from the Elyhorizon source as described in its documentation, then run:
+To build a shareable mod, install the `cargo-horizon-mod` CLI using the command documented by Horizon:
 
 ```powershell
+cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
 cd .\horizon-content-mod
 cargo horizon-mod build
 cargo horizon-mod check .\target\horizon-mod\pillars_of_fortune.hmod
 ```
 
-The output is `target/horizon-mod/pillars_of_fortune.hmod`.
+The output is `target/horizon-mod/pillars_of_fortune.hmod`. The repository's GitHub Actions workflow performs these steps and uploads the artifact when the workflow succeeds.
 
 ## Scope and known gap
 
-The datapack now also has a first advancement fallback: a health-score poll replaces the hurt advancements, item-use statistics replace the `using_item` and `used_totem` triggers, and a nearby-arrow check approximates the arrow-hit callback. These are compatibility approximations, not perfect equivalents: damage categories are generic, attacker attribution depends on Horizon exposing `execute on attacker`, and the ender-eye block-use callback is approximated by its item-use statistic. Totem activation is detected by a decrease in the player's totem inventory count; this can also count a totem moved out of the inventory, so it is not identical to vanilla's used_totem trigger.
+The datapack has compatibility fallbacks for several advancement triggers:
+- A health-score poll detects damage instead of relying on the per-damage-type hurt advancements.
+- Item-use statistics feed the existing `using_item` function and approximate the ender-eye-on-end-portal-frame callback.
+- Totem activation is approximated by detecting a decrease in the player's totem inventory count. Moving or dropping a totem can therefore trigger a false extra life.
+- A nearby-arrow check approximates the arrow-hit callback.
 
-The content mod must be enabled in Horizon for custom loot calls to work. The datapack by itself is not enough.
+These are not exact replacements for vanilla advancement events. Damage categories are currently generic, and attacker attribution depends on Horizon exposing `execute on attacker`. These limitations can affect combat attribution, special-item effects, and game balance.
+
+The content mod must be enabled in Horizon for custom loot calls to work. The datapack by itself is not enough. A successful build/check only validates the content-mod package; full gameplay still needs to be tested in Elyhorizon 26.3.
