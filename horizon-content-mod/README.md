@@ -12,7 +12,7 @@ From the repository root, run PowerShell:
 powershell -ExecutionPolicy Bypass -File .\tools\Build-Horizon-ContentMod.ps1
 ```
 
-This copies every JSON file from `datapacks/jkpof/data/jkpof/loot_table/` and `datapacks/jkpof/data/jkpof/tags/item/` into this mod.
+This copies every JSON file from `datapacks/jkpof/data/jkpof/loot_table/` and `datapacks/jkpof/data/jkpof/tags/item/` into this mod and validates that the copied JSON is parseable.
 
 ## Test it in Elyhorizon
 
@@ -24,6 +24,10 @@ For a development launch, add this to Horizon Game arguments, replacing the path
 
 Then launch Elyhorizon and load the Pillars world. Keep the normal datapack installed too: its functions call the same `jkpof:...` loot-table IDs, now supplied by this content mod.
 
+## Install the built mod
+
+After a successful build, copy `horizon-content-mod/target/horizon-mod/pillars_of_fortune.hmod` into the `horizon-mods` folder inside the Elyhorizon game directory (the same game folder that contains `options.txt`). If `horizon-mods` does not exist, create it. Keep the Pillars datapack/world files installed as well; the content mod supplies the missing custom loot data, it does not replace the datapack functions.
+
 To build a shareable mod, install the `cargo-horizon-mod` CLI using the command documented by Horizon:
 
 ```powershell
@@ -33,7 +37,7 @@ cargo horizon-mod build
 cargo horizon-mod check .\target\horizon-mod\pillars_of_fortune.hmod
 ```
 
-The output is `target/horizon-mod/pillars_of_fortune.hmod`. The repository's GitHub Actions workflow performs these steps and uploads the artifact when the workflow succeeds.
+The repository's GitHub Actions workflow performs these steps and uploads the artifact when the workflow succeeds.
 
 ## Scope and known gap
 
