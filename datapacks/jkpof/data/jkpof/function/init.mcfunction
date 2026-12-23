@@ -279,6 +279,7 @@ scoreboard objectives add jkpof.spawn_egg.zombified_piglin used:zombified_piglin
 scoreboard objectives add jkpof.spawn_egg.pufferfish_bucket used:pufferfish_bucket ""
 
 scoreboard objectives add jkpof.hp health "♥"
+scoreboard objectives add jkpof.hp.last dummy "上次生命值"
 
 scoreboard players set #2 jkpof.int 2
 scoreboard players set #20 jkpof.int 20
