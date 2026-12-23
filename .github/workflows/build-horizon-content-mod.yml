@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
       - name: Install Horizon content-mod CLI
-        run: cargo install --locked --git https://github.com/mumusikpvo/Elyhorizon cargo-horizon-mod
+        run: cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
       - name: Generate and build the content mod
         shell: pwsh
         run: ./tools/Build-Horizon-ContentMod.ps1 -Build
