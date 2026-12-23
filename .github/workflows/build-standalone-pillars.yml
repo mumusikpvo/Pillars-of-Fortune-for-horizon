@@ -1,0 +1,39 @@
+name: Build standalone Pillars of Fortune
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "Pillars-Standalone/**"
+      - ".github/workflows/build-standalone-pillars.yml"
+
+jobs:
+  package:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate pack files
+        shell: pwsh
+        run: |
+          $root = "Pillars-Standalone"
+          if (!(Test-Path "$root/pack.mcmeta")) { throw "pack.mcmeta missing" }
+          if (!(Test-Path "$root/data/minecraft/tags/function/load.json")) { throw "load tag missing" }
+          if (!(Test-Path "$root/data/minecraft/tags/function/tick.json")) { throw "tick tag missing" }
+          $jsonFiles = Get-ChildItem $root -Recurse -Filter *.json
+          foreach ($file in $jsonFiles) {
+            Get-Content $file.FullName -Raw | ConvertFrom-Json | Out-Null
+          }
+          $functions = Get-ChildItem "$root/data/pof/function" -Recurse -Filter *.mcfunction
+          if ($functions.Count -lt 8) { throw "Expected gameplay functions are missing" }
+          Write-Host "Validated $($jsonFiles.Count) JSON files and $($functions.Count) functions."
+      - name: Package datapack ZIP
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Compress-Archive -Path "Pillars-Standalone/*" -DestinationPath "dist/Pillars-of-Fortune-Horizon-26.3.zip" -Force
+          if (!(Test-Path "dist/Pillars-of-Fortune-Horizon-26.3.zip")) { throw "ZIP was not created" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pillars-of-Fortune-Horizon-26.3
+          path: dist/Pillars-of-Fortune-Horizon-26.3.zip
+          if-no-files-found: error
