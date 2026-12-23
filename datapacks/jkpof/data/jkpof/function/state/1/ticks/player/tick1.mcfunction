@@ -1,3 +1,7 @@
+# 伤害检测兼容层：用生命值变化代替不受支持的受伤 advancement
+execute if score @s jkpof.hp < @s jkpof.hp.last run function jkpof:state/1/hurt/poll
+scoreboard players operation @s jkpof.hp.last = @s jkpof.hp
+
 # 玩家生成生物
 function jkpof:state/1/special_item/spawn_egg/player
 
