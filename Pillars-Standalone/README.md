@@ -1,14 +1,23 @@
-# Pillars of Fortune — Standalone Horizon edition
+# Pillars of Fortune — Standalone Horizon 26.3
 
-This is a clean-room, minimal prototype for Horizon 26.3. It does not depend on the original Pillars 2 datapack or its map.
+A clean-room standalone datapack prototype. It does not depend on Pillars 2, its map, or the old JKPOF function tree.
+
+## Current prototype features
+- Dedicated arena with a central spawn platform and eight raised pillars.
+- Automatic start command.
+- Random loot table delivered to each active player.
+- A new round every 600 ticks (30 seconds).
+- Random round events: speed, slow, glow, or bonus food.
+- Stop command.
 
 ## Install
-Copy the `Pillars-Standalone` folder into the world's `datapacks` directory, then run `/reload`.
+Copy the `Pillars-Standalone` folder into the test world `datapacks` folder, or use the ZIP artifact from Actions. Run `/reload`.
 
-## Start / stop
+## Start and stop
 - `/function pof:start`
 - `/function pof:stop`
 
-The prototype builds a small isolated test arena, teleports players to its start point, and distributes a simple random loot roll every 30 seconds.
+**Important:** test in a new empty world. The start function clears and rebuilds an area around coordinates 0,0. Do not run it in a world with builds there.
 
-This is an initial compatibility prototype, not a finished full game. Test command/function support in Horizon before adding the full multiplayer, lives, events, and lobby systems.
+## Compatibility notes
+Horizon supports datapack functions and function tags. This pack uses `/loot` with a namespaced loot table for random rewards. It is a prototype and still needs an in-game test on the exact Elyhorizon 26.3 build. Elimination/lives, join/leave handling, countdown UI and persistent lobby settings are not implemented yet.
