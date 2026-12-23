@@ -1,8 +1,8 @@
-# Horizon content-mod bridge
+# Elyhorizon 26.3 content-mod bridge
 
-This folder is the Horizon-side bridge for the custom **Pillars of Fortune** loot system.
+This folder is the Elyhorizon 26.3-side bridge for the custom **Pillars of Fortune** loot system.
 
-Horizon does not apply custom loot tables from ordinary world datapacks yet. It does load loot tables and tags from content mods, so this bridge copies the datapack custom `jkpof` loot tables and item tags into the content-mod layout without changing their JSON logic.
+Elyhorizon 26.3 does not apply custom loot tables from ordinary world datapacks yet. It does load loot tables and tags from content mods, so this bridge copies the datapack custom `jkpof` loot tables and item tags into the content-mod layout without changing their JSON logic.
 
 ## Generate the content data
 
@@ -14,7 +14,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\Build-Horizon-ContentMod.ps1
 
 This copies every JSON file from `datapacks/jkpof/data/jkpof/loot_table/` and `datapacks/jkpof/data/jkpof/tags/item/` into this mod.
 
-## Test it in Horizon
+## Test it in Elyhorizon
 
 For a development launch, add this to Horizon Game arguments, replacing the path with the actual repository folder:
 
@@ -22,9 +22,9 @@ For a development launch, add this to Horizon Game arguments, replacing the path
 --dev-mod "C:\path\to\Pillars-of-Fortune-for-horizon\horizon-content-mod"
 ```
 
-Then launch Horizon and load the Pillars world. Keep the normal datapack installed too: its functions call the same `jkpof:...` loot-table IDs, now supplied by this content mod.
+Then launch Elyhorizon and load the Pillars world. Keep the normal datapack installed too: its functions call the same `jkpof:...` loot-table IDs, now supplied by this content mod.
 
-To build a shareable mod, install `cargo-horizon-mod` as described in Horizon documentation, then run:
+To build a shareable mod, install ``cargo-horizon-mod` from the Elyhorizon source as described in its documentation, then run:
 
 ```powershell
 cd .\horizon-content-mod
