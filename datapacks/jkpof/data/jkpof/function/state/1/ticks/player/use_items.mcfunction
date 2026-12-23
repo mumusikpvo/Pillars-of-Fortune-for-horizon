@@ -12,7 +12,6 @@ execute if score @s jkpof.use.paper matches 1.. run function jkpof:state/using_i
 execute if score @s jkpof.use.command_block matches 1.. run function jkpof:state/using_item
 execute if score @s jkpof.use.dead_bush matches 1.. run function jkpof:state/using_item
 execute if score @s jkpof.use.enchanted_book matches 1.. run function jkpof:state/using_item
-execute if score @s jkpof.use.totem_of_undying matches 1.. run function jkpof:state/1/hurt/sub/death/live
 execute if score @s jkpof.use.ender_eye matches 1.. run function jkpof:state/1/special_item/ender_eye/end_portal_frame
 scoreboard players reset @s jkpof.use.clock
 scoreboard players reset @s jkpof.use.tnt
@@ -27,4 +26,3 @@ scoreboard players reset @s jkpof.use.paper
 scoreboard players reset @s jkpof.use.command_block
 scoreboard players reset @s jkpof.use.dead_bush
 scoreboard players reset @s jkpof.use.enchanted_book
-scoreboard players reset @s jkpof.use.totem_of_undying
