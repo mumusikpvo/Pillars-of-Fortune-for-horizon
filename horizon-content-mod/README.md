@@ -36,6 +36,6 @@ The output is `target/horizon-mod/pillars_of_fortune.hmod`.
 
 ## Scope and known gap
 
-This bridge handles the custom `jkpof` loot tables and the item tags they reference. It does **not** yet port advancement-triggered damage detection. That needs a separate scoreboard/function rewrite, and exact damage-source attribution cannot be preserved by a simple health poll. The compatibility layer should preserve death handling first, then add best-effort damage categories for the events Pillars actually uses.
+The datapack now also has a first advancement fallback: a health-score poll replaces the hurt advancements, item-use statistics replace the `using_item` and `used_totem` triggers, and a nearby-arrow check approximates the arrow-hit callback. These are compatibility approximations, not perfect equivalents: damage categories are generic, attacker attribution depends on Horizon exposing `execute on attacker`, and the ender-eye block-use callback is approximated by its item-use statistic.
 
 The content mod must be enabled in Horizon for custom loot calls to work. The datapack by itself is not enough.
