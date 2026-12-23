@@ -3,7 +3,7 @@ execute positioned 0 64 -100 as @a unless entity @s[distance=..40] run function 
 gamemode adventure @a[gamemode=!creative]
 
 # 清理
-kill @e[type=!#jkpof:safe]
+kill @e[type=!player,type=!#jkpof:safe]
 
 # 离开游戏
 execute as @a[scores={jkpof.leavegame=1..}] run function jkpof:state/0/player/leavegame
