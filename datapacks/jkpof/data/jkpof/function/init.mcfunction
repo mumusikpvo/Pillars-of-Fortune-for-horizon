@@ -178,7 +178,6 @@ scoreboard objectives add jkpof.use.paper used:paper ""
 scoreboard objectives add jkpof.use.command_block used:command_block ""
 scoreboard objectives add jkpof.use.dead_bush used:dead_bush ""
 scoreboard objectives add jkpof.use.enchanted_book used:enchanted_book ""
-scoreboard objectives add jkpof.use.totem_of_undying used:totem_of_undying ""
 scoreboard objectives add jkpof.death_note.chance dummy "死亡笔记-概率"
 scoreboard objectives add jkpof.death_note.cd dummy "死亡笔记-死亡倒计时"
 scoreboard objectives add jkpof.death_note.source dummy "死亡笔记-来源"
@@ -292,6 +291,8 @@ scoreboard objectives add jkpof.spawn_egg.zombie_villager used:zombie_villager_s
 scoreboard objectives add jkpof.spawn_egg.zombified_piglin used:zombified_piglin_spawn_egg ""
 scoreboard objectives add jkpof.spawn_egg.pufferfish_bucket used:pufferfish_bucket ""
 
+scoreboard objectives add jkpof.totem.count dummy "Totem inventory count"
+scoreboard objectives add jkpof.totem.last dummy "Previous totem inventory count"
 scoreboard objectives add jkpof.hp health "♥"
 scoreboard objectives add jkpof.hp.last dummy "上次生命值"
 
