@@ -1,0 +1,32 @@
+name: Build Horizon content mod
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "datapacks/jkpof/data/jkpof/loot_table/**"
+      - "datapacks/jkpof/data/jkpof/tags/item/**"
+      - "horizon-content-mod/**"
+      - "tools/Build-Horizon-ContentMod.ps1"
+      - ".github/workflows/build-horizon-content-mod.yml"
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install Horizon content-mod CLI
+        run: cargo install --locked --git https://github.com/horizon-rust/horizon cargo-horizon-mod
+      - name: Generate and build the content mod
+        shell: pwsh
+        run: ./tools/Build-Horizon-ContentMod.ps1 -Build
+      - name: Validate the built mod
+        working-directory: horizon-content-mod
+        run: cargo horizon-mod check ./target/horizon-mod/pillars_of_fortune.hmod
+      - name: Upload .hmod
+        uses: actions/upload-artifact@v4
+        with:
+          name: pillars-of-fortune-horizon-content-mod
+          path: horizon-content-mod/target/horizon-mod/pillars_of_fortune.hmod
+          if-no-files-found: error
