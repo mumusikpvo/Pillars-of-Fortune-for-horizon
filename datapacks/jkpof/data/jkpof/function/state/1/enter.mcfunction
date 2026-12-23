@@ -15,6 +15,8 @@ scoreboard players reset * jkpof.use.enchanted_golden_apple
 scoreboard players reset * jkpof.death_note.chance
 scoreboard players reset * jkpof.death_note.cd
 scoreboard players reset * jkpof.death_note.source
+scoreboard players reset * jkpof.totem.count
+scoreboard players reset * jkpof.totem.last
 scoreboard players reset * jkpof.super_star
 scoreboard players reset * jkpof.gravity
 scoreboard players reset * jkpof.creative
