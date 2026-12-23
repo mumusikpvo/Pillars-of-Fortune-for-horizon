@@ -6,6 +6,7 @@ scoreboard players set @s jkpof.item.is_prop 0
 scoreboard players set @s jkpof.item.extra.enchanted_book 0
 scoreboard players set @s jkpof.item.extra.potion 0
 scoreboard players set @s jkpof.state 2
+scoreboard players operation @s jkpof.hp.last = @s jkpof.hp
 scoreboard players set @s jkpof.lives 1
 
 # 玩家标号
