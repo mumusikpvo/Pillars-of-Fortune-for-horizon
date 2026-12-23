@@ -1,0 +1,9 @@
+id = "pillars_of_fortune"
+name = "Pillars of Fortune - Loot"
+version = "0.1.0"
+description = "Ports Pillars of Fortune custom loot tables and item tags to Horizon content registries."
+authors = ["Mumus Pvo"]
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = ["jkpof"]
