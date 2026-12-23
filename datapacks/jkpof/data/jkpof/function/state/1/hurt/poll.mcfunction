@@ -7,4 +7,5 @@ tag @s add jkpof_hurt
 tag @s add jkpof_damage_poll
 execute on attacker run function jkpof:state/1/hurt/poll/attacker
 execute as @a[tag=jkpof_damage_poll] run function jkpof:state/1/hurt/sub/record
+execute at @s as @e[type=arrow, distance=..3, sort=nearest, limit=1, tag=!jkpof] run function jkpof:state/1/special_item/spawn_egg/arrow/block
 tag @a remove jkpof_damage_poll
