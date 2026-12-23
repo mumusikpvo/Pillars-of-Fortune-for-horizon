@@ -724,5 +724,8 @@ summon item_display 0 64.5 -113 {Tags: ["jkpof", "jkpof_display_ctrl_preset"], b
 scoreboard players set #ctrl_preset jkpof.int -1
 function jkpof:state/0/interaction/ctrl/preset/global
 
+## 建造大厅结构（fork 中没有原版 region 区块，因此必须由结构模板生成）
+function jkpof:state/0/interaction/lobby/structure
+
 ## 重置
 function jkpof:state/0/enter
