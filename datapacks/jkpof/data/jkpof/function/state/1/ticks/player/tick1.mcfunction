@@ -1,6 +1,10 @@
 # 伤害检测兼容层：用生命值变化代替不受支持的受伤 advancement
 execute if score @s jkpof.hp < @s jkpof.hp.last run function jkpof:state/1/hurt/poll
 scoreboard players operation @s jkpof.hp.last = @s jkpof.hp
+# Totem fallback: detect a consumed totem by inventory count.
+execute store result score @s jkpof.totem.count run clear @s minecraft:totem_of_undying 0
+execute if score @s jkpof.totem.count < @s jkpof.totem.last run function jkpof:state/1/hurt/sub/death/live
+scoreboard players operation @s jkpof.totem.last = @s jkpof.totem.count
 function jkpof:state/1/ticks/player/use_items
 
 # 玩家生成生物
